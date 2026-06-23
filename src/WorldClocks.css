@@ -1,0 +1,218 @@
+/* базовый сброс */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  padding: 20px;
+}
+
+/* обёртка приложения */
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ── форма добавления ── */
+
+.clock-form {
+  margin-bottom: 32px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: #666;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 180px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #555;
+}
+
+/* кнопка добавить выравнивается по нижнему краю */
+.form-group--btn {
+  justify-content: flex-end;
+}
+
+.btn-add {
+  padding: 10px 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #f8f8f8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.btn-add:hover {
+  background-color: #e8e8e8;
+}
+
+/* сообщение об ошибке формы */
+.form-error {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #c0392b;
+}
+
+/* ── список часов ── */
+
+.clock-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.clock-list-empty {
+  color: #999;
+  font-style: italic;
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+/* ── один элемент часов ── */
+
+.clock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* название города */
+.clock-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  align-self: flex-start;
+}
+
+/* циферблат */
+.clock-face {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #333;
+  background-color: #fff;
+}
+
+/* кнопка удаления — в правом верхнем углу снаружи */
+.clock-delete {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  background: #fff;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  transition: background-color 0.2s, color 0.2s;
+  z-index: 1;
+}
+
+.clock-delete:hover {
+  background-color: #ffe6e6;
+  color: #d32f2f;
+  border-color: #f5c6c6;
+}
+
+/* базовый стиль стрелки: начало в центре, направление вверх */
+.clock-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 2px;
+}
+
+/* часовая стрелка */
+.hand-hour {
+  width: 3px;
+  height: 28px;
+  margin-left: -1.5px;
+  background-color: #333;
+}
+
+/* минутная стрелка */
+.hand-minute {
+  width: 2px;
+  height: 36px;
+  margin-left: -1px;
+  background-color: #333;
+}
+
+/* секундная стрелка */
+.hand-second {
+  width: 1px;
+  height: 40px;
+  margin-left: -0.5px;
+  background-color: #e74c3c;
+}
+
+/* центральная точка */
+.clock-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #333;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* цифровое время */
+.clock-digital {
+  font-size: 12px;
+  color: #888;
+  font-variant-numeric: tabular-nums;
+}
+
+/* адаптив */
+@media (max-width: 480px) {
+  .form-group input {
+    width: 140px;
+  }
+
+  .clock-list {
+    gap: 24px;
+  }
+}
